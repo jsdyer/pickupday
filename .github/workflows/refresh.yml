@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -48,6 +49,8 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Update Calgary cart collection snapshot'
+            # Keep unrelated catalogue or UI changes made while the full download ran.
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
           gh workflow run pages.yml --ref main
