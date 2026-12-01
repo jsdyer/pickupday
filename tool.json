@@ -40,7 +40,8 @@
   "dataset": {
     "title": "Calgary residential cart collection schedules",
     "section": "sources",
-    "file": "data/city.json"
+    "file": "data/city.json",
+    "format": "JSON"
   },
   "result_directory": {
     "path": "results/",
