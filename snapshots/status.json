@@ -1,0 +1,135 @@
+{
+  "source": {
+    "edition": "2026-11-29T23:45:36+00:00",
+    "rows": 1111482,
+    "addresses": 372068,
+    "source_start": "2026-11-27",
+    "source_end": "2026-11-27"
+  },
+  "checked_at": "2026-12-01T10:28:07+00:00",
+  "carts": {
+    "Blue": {
+      "addresses": 369523,
+      "multiple": 0,
+      "summer": {
+        "Friday": 92485,
+        "Wednesday": 93342,
+        "Tuesday": 90103,
+        "Thursday": 93526,
+        "Unspecified": 67
+      },
+      "winter": {
+        "Friday": 92492,
+        "Wednesday": 93370,
+        "Tuesday": 90110,
+        "Thursday": 93551
+      },
+      "summer_intervals": {
+        "EVERY": 369523
+      },
+      "winter_intervals": {
+        "EVERY": 369523
+      }
+    },
+    "Green": {
+      "addresses": 369649,
+      "multiple": 0,
+      "summer": {
+        "Friday": 92617,
+        "Tuesday": 90159,
+        "Thursday": 93419,
+        "Wednesday": 93387,
+        "Unspecified": 67
+      },
+      "winter": {
+        "Friday": 92624,
+        "Tuesday": 90166,
+        "Thursday": 93444,
+        "Wednesday": 93415
+      },
+      "summer_intervals": {
+        "EVERY": 369649
+      },
+      "winter_intervals": {
+        "EVEN": 186950,
+        "ODD": 182699
+      }
+    },
+    "Black": {
+      "addresses": 372016,
+      "multiple": 0,
+      "summer": {
+        "Thursday": 93040,
+        "Tuesday": 94145,
+        "Wednesday": 90769,
+        "Friday": 93992,
+        "Unspecified": 70
+      },
+      "winter": {
+        "Thursday": 93047,
+        "Tuesday": 94175,
+        "Wednesday": 90777,
+        "Friday": 94017
+      },
+      "summer_intervals": {
+        "EVEN": 186866,
+        "ODD": 185080,
+        "Unspecified": 70
+      },
+      "winter_intervals": {
+        "EVEN": 186915,
+        "ODD": 185101
+      }
+    }
+  },
+  "examples": {
+    "299 WOODBINE BV SW": [
+      [
+        "Black",
+        "Tuesday",
+        "EVEN",
+        "Tuesday",
+        "EVEN",
+        "2026-04-19",
+        "2026-10-31",
+        "2026-11-01",
+        "2027-04-17"
+      ],
+      [
+        "Blue",
+        "Wednesday",
+        "EVERY",
+        "Wednesday",
+        "EVERY",
+        "2026-04-19",
+        "2026-10-31",
+        "2026-11-01",
+        "2027-04-17"
+      ],
+      [
+        "Green",
+        "Wednesday",
+        "EVERY",
+        "Wednesday",
+        "EVEN",
+        "2026-04-19",
+        "2026-10-31",
+        "2026-11-01",
+        "2027-04-17"
+      ]
+    ]
+  },
+  "date_ranges": [
+    [
+      "2026-04-19",
+      "2026-10-31",
+      "2026-11-01",
+      "2027-04-17"
+    ]
+  ],
+  "address_count": 372068,
+  "street_count": 7720,
+  "compressed_bytes": 386636,
+  "uncompressed_bytes": 1722229,
+  "file_sha256": "a9851a3f72f998786f4b009478b97d2f0d6bdc1fe3f74765aef13d760fea8bcd"
+}

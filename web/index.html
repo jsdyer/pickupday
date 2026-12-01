@@ -1,40 +1,19 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Calgary garbage, recycling and compost collection days by address · Pickup Day</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to lookup</a>
+<header class="top"><a href="https://coolcode.ca/">CoolCode.ca</a><span>{{TITLE}}</span><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
+<main id="main"><div class="intro"><h1>Calgary cart pickup days</h1><p>Find the regular garbage, recycling and compost schedule for your service address.</p>{{COMMITMENTS}}</div>
+<section class="search-panel" aria-labelledby="lookup-heading"><h2 id="lookup-heading">Look up your address</h2>
+<form id="lookup" autocomplete="off"><div class="fields"><label for="address">Calgary service address<input id="address" required maxlength="160" type="search" autocomplete="off" placeholder="House number, street and quadrant"></label><label for="date">Starting on<input id="date" type="date" required></label></div>
+<div class="actions"><button class="primary" type="submit">Find cart days</button><button type="button" id="sample">Try a Woodbine example</button></div></form>
+<p class="privacy">Address searches stay on this device. The first search downloads one Calgary-wide file (<!-- file-size -->), the same for every address.</p>
+<p id="feedback" role="status"></p><div id="choices"></div>
+<noscript><p>Enable JavaScript to search, or use <a href="https://www.calgary.ca/waste/residential/garbage-schedule.html">the city calendar</a>. The cart summaries below work without JavaScript.</p></noscript></section>
+<section id="result-panel" hidden aria-labelledby="results-heading"><h2 id="results-heading"></h2><p class="notice">Dates follow the regular cycle. The city’s published single-family holiday changes for December 25, 2026 and January 1, 2027 are shown when applicable. Other service changes may shift pickup. <a href="https://www.calgary.ca/waste/residential/holiday-waste-cart-pickup-schedule.html" rel="noreferrer">Check holiday changes</a> or open the <a href="https://www.calgary.ca/waste/residential/garbage-schedule.html" rel="noreferrer">city’s address calendar</a>.</p><div id="cart-results" class="cards"></div></section>
+<section class="guides"><h2>Calgary cart schedules by colour</h2><p><!-- coverage --></p><!-- cart-links --></section>
+<section class="notes" id="sources"><h2>How to read a collection cycle</h2><p>The city publishes a weekday and a frequency for each cart. Two neighbouring addresses can have the same weekday and a different alternating week. “Even” and “odd” follow the city’s reference week beginning Monday, July 17, 2017. Seasons use the dates in the published edition.</p><p>To confirm the next collection, print an address calendar or request reminders, use <a href="https://www.calgary.ca/waste/residential/garbage-schedule.html" rel="noreferrer">Calgary’s official schedule</a>. For a shared or privately collected bin, ask your building operator.</p><p><a href="https://coolcode.ca/field-notes/calgary-cardboard-and-battery-recycling/">Field Note · Where Calgary cardboard and batteries go</a> · <a href="https://coolcode.ca/depotfinder/">Find a drop-off depot</a></p></section>
+</main><footer><p><!-- attribution --></p><p>{{ISSUE_LINK}}</p></footer>
+<script type="application/json" id="page-data"><!-- settings --></script></body></html>
