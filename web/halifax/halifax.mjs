@@ -98,6 +98,7 @@ async function start() {
     points[0].lon,
     `${get("year")}-${get("month")}-${get("day")}`,
   );
+  el("area-controls").disabled = false;
 }
 start().catch(() => {
   el("result").textContent =
