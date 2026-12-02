@@ -91,7 +91,15 @@ def build(root=ROOT):
                  'description':summary_text(status),'license':LICENCE,'creator':{'@type':'Organization','name':'The City of Calgary'},
                  'isBasedOn':DATASET,'dateModified':status_date,'url':SITE+'#sources'}
         (stage/'index.html').write_text(add_search_metadata(section,tool,category='UtilitiesApplication',datasets=[dataset]))
-        paths=['','results/']
+        halifax = json.loads(gzip.decompress((root/'snapshots/halifax.json.gz').read_bytes()))
+        h = halifax['status']
+        if len(halifax['zones']) != h['zone_count'] or halifax['calendar']['last'] != h['calendar_end']:
+            raise ValueError('Halifax published area count or calendar coverage mismatch')
+        dest = stage/'halifax'
+        (dest/'areas.json').write_text(json.dumps(halifax,ensure_ascii=False,separators=(',',':')))
+        (dest/'status.json').write_text(json.dumps(h,indent=2)+'\n')
+        page=dest/'index.html';page.write_text(page.read_text().replace('<!-- hrm counts -->',f"HRM supplies {h['zone_count']} polygons. {h['scheduled_zones']} have a weekday and {h['zone_count']-h['scheduled_zones']} are marked no collection. Sources checked {h['checked_at'][:10]} UTC."))
+        paths=['','results/','halifax/']
         write_page(stage,tool,'results/','Calgary cart collection schedules by colour',summary_text(status),
                    f'<p>{summary_text(status)}</p>{mapping(carts,"./")}<p><a href="../">Look up a Calgary address</a></p>','../')
         periods=' '.join(f'Summer {escape(ss)} to {escape(se)}. Winter {escape(ws)} to {escape(we)}.' for ss,se,ws,we in status['date_ranges'])

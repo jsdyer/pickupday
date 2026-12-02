@@ -3,7 +3,7 @@
 [Look up Calgary garbage, recycling and compost schedules](https://coolcode.ca/pickupday/). Enter a service address with its quadrant, choose a starting date, and compare the blue, green and black carts. The city calendar can also send reminders and confirm a service change.
 
 <!-- coolcode:guide -->
-Try the Woodbine example to see all three carts, or enter your Calgary service address and change the starting date. The city defines the even collection cycle from the week beginning July 17, 2017. Use its address calendar for holiday changes and shared-building service.
+Use a Calgary service address for seasonal cart days, or select a point in Halifax to check its regular weekday and December 2026 garbage and organics calendar. The Friday holiday example moves December 25 to December 26. A point on a shared edge returns the candidate areas and the official address calendar.
 <!-- /coolcode:guide -->
 
 ## Source and scope
@@ -40,3 +40,11 @@ Run `python scripts/refresh.py` to compare the source row count, distinct addres
 `config.json` contains the worked example, cart labels and saved result paths, the city’s published cycle reference, and explicitly dated single-family holiday changes. Check the city holiday bulletin before changing an exception. To change the example, enter any exact published service address (include a leading `#unit` for individual units), run `python scripts/refresh.py --force`, rebuild and run the tests. Expansion to another city needs that city’s data adapter, service vocabulary and cycle definitions. Adding a new Calgary cart requires a config entry and a reviewed public guide name. The build derives counts and frequency tables from the full capture.
 
 Scheduled fetches need no key. `snapshots/status.json` records publisher edition dates, check time, summary counts, capture digest and transfer size. The public `data/city.json` is an expanded, compact derivative: street suffixes map to groups of a schedule-profile ID and pipe-delimited civic numbers. Profiles refer to full cart rules with summer and winter weekdays, intervals and date bounds. The original dataset has the full tabular schema and geometry.
+
+## Halifax collection areas
+
+[Open the Halifax service-area lookup](https://coolcode.ca/pickupday/halifax/). The weekly workflow also checks the [municipal ArcGIS layer](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/SolidWasteCollectionAreas/FeatureServer/0) against its complete object ID set and reissues four point queries. The retained service-area geometries use six-decimal WGS84 coordinates. A boundary or overlapping polygon returns candidate schedules and an official address-calendar link; a missing polygon and a published no-collection polygon remain distinct. Coordinates entered by the visitor stay local.
+
+The [municipal 2026 PDF calendar](https://cdn.halifax.ca/sites/default/files/documents/home-property/garbage-recycling-green-cart/cc_hsw_wastecollectionschedule2026-print.pdf) provides the manually reviewed weekly garbage/organics schedule and alternate holiday dates for December 1, 2026 through January 2, 2027. The reader shows only the ordinary weekday outside this window. Recycling dates, property eligibility and weather cancellations require the municipality’s address calendar. `COLL_SCHED` (Area I / Area II) selects the calendar; `COLL_AREA` and `RECYCLEFRQ` are independent source labels.
+
+To update the calendar, check the original PDF against each week and alternate date in `halifax-calendar.json`, update its coverage, examples and SHA-256, then edit the worked explanation and regression checks. Run `python3 scripts/halifax.py`, `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and the browser smoke test. The importer rejects an unseen PDF revision and leaves the saved snapshot intact. The existing Monday refresh workflow retains both municipalities’ validated data. Halifax's `halifax/status.json` gives its own source check time and calendar coverage.

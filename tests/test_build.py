@@ -34,7 +34,7 @@ class SnapshotTests(unittest.TestCase):
             self.assertIn(url,sitemap)
             page=(ROOT/'dist'/item['path']/'index.html').read_text()
             self.assertIn(f'rel="canonical" href="{url}"',page)
-            self.assertIn('Winter addresses',page)
+            self.assertIn('Two sides of a collection boundary' if item['path']=='halifax/' else 'Winter addresses',page)
         self.assertEqual(len(sitemap),len(manifest['use_cases'])+2)
         self.assertIn(f"{status['address_count']:,}",(ROOT/'dist/index.html').read_text())
         self.assertEqual(status['address_count'],status['source']['addresses'])

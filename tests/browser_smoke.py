@@ -44,6 +44,12 @@ def test(browser,url):
         expect(page.locator('#result-panel')).not_to_be_visible()
         page.locator('#sample').click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.get_by_role('link',name='Halifax collection areas and holiday dates').click()
+        page.locator('#result h3').wait_for()
+        page.get_by_role('button',name='Friday holiday example').click();expect(page.locator('#result')).to_contain_text('2026-12-26')
+        page.get_by_role('button',name='Shared boundary example').click();expect(page.locator('#result')).to_contain_text('Boundary')
+        page.get_by_role('button',name='Grand Parade example').click();page.locator('#from').fill('2027-03-01');page.get_by_role('button',name='Check collection area').click()
+        expect(page.locator('#result')).to_contain_text('Only the regular weekday');assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors,errors
         if 'PUBLIC_URL' not in os.environ:
             out=ROOT/'browser-checks';out.mkdir(exist_ok=True)

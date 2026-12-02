@@ -1,0 +1,14 @@
+{
+  "layer": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/SolidWasteCollectionAreas/FeatureServer/0",
+  "calendar": "https://cdn.halifax.ca/sites/default/files/documents/home-property/garbage-recycling-green-cart/cc_hsw_wastecollectionschedule2026-print.pdf",
+  "calendar_sha256": "c780f3804d6b8b3da58b5f694df2858fb274de98353796830669c6120dc4ba4f",
+  "first": "2026-12-01", "last": "2027-01-02",
+  "organics_area_by_monday": {"2026-11-30":"Area I","2026-12-07":"Area II","2026-12-14":"Area I","2026-12-21":"Area II","2026-12-28":"Area I"},
+  "holiday_moves": {"2026-12-25":"2026-12-26","2027-01-01":"2027-01-02"},
+  "checked_points": [
+    {"name":"Grand Parade","lat":44.6486,"lon":-63.575,"weekday":"MONDAY","schedule":"Area I"},
+    {"name":"Friday area","lat":44.682488,"lon":-63.581118,"weekday":"FRIDAY","schedule":"Area II"},
+    {"name":"North of shared edge","lat":44.6506,"lon":-63.5812225,"weekday":"TUESDAY","schedule":"Area I"},
+    {"name":"South of shared edge","lat":44.65032,"lon":-63.5812225,"weekday":"MONDAY","schedule":"Area I"}
+  ]
+}

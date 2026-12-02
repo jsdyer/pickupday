@@ -1,7 +1,7 @@
 {
   "id": "pickupday",
   "title": "Pickup Day",
-  "description": "Look up regular garbage, recycling and compost collection days for a Calgary service address in summer and winter.",
+  "description": "Look up Calgary cart collection days by service address, or check a Halifax collection-area point and reviewed holiday dates.",
   "category": "places",
   "tags": [
     "Calgary",
@@ -10,7 +10,10 @@
     "compost",
     "collection schedule",
     "cart pickup",
-    "Alberta"
+    "Alberta",
+    "Halifax",
+    "Nova Scotia",
+    "holiday schedule"
   ],
   "icon": "calendar-days",
   "url": "/pickupday/",
@@ -19,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Calgary’s residential service records give regular summer and winter collection weekdays and alternating weeks for each cart.",
+    "detail": "Calgary supplies seasonal service-address records. Halifax supplies municipal collection polygons and a dated garbage and organics calendar.",
     "cadence": "Checked weekly on Mondays.",
     "probes": [
       {
@@ -33,6 +36,19 @@
             "address_count"
           ],
           "unit": "service addresses"
+        }
+      },
+      {
+        "url": "https://coolcode.ca/pickupday/halifax/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Halifax collection areas checked",
+        "count_at": {
+          "path": [
+            "zone_count"
+          ],
+          "unit": "service polygons"
         }
       }
     ]
@@ -59,6 +75,10 @@
     {
       "path": "results/calgary-black-cart-garbage/",
       "title": "Calgary black cart garbage collection days"
+    },
+    {
+      "path": "halifax/",
+      "title": "Halifax collection areas and holiday dates"
     }
   ]
 }

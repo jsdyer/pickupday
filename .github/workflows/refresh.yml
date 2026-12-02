@@ -36,6 +36,8 @@ jobs:
           else
             python scripts/refresh.py
           fi
+      - name: Refresh Halifax collection areas and calendar
+        run: python scripts/halifax.py
       - name: Validate snapshot and public results
         run: |
           python -m unittest discover -s tests -v
