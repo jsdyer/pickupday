@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
@@ -51,6 +52,22 @@ def breakdown(stats,metric,keys,names):
         if summer or winter:
             body.append(f'<tr><th scope="row">{escape(names.get(key,key))}</th><td>{summer:,}</td><td>{winter:,}</td></tr>')
     return '<table><thead><tr><th scope="col">'+('Frequency' if metric else 'Weekday')+'</th><th scope="col">Summer addresses</th><th scope="col">Winter addresses</th></tr></thead><tbody>'+''.join(body)+'</tbody></table>'
+
+
+def add_tool_navigation(site):
+    """Include the shared finder on standalone pages that lack the hub header."""
+    script = '<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>'
+    shared = ("/assets/tool-metrics.js", "/assets/tool-layout.js", "/assets/page-views.js",
+              "/assets/tool-finder.js", "data-no-coolcode-layout")
+    for path in site.rglob("*.html"):
+        html = path.read_text(encoding="utf-8")
+        if any(marker in html for marker in shared):
+            continue
+        if re.search(r"""http-equiv\s*=\s*["']?refresh""", html, re.I):
+            continue
+        updated = re.sub(r"</head\s*>", script + "\n</head>", html, count=1, flags=re.I)
+        if updated != html:
+            path.write_text(updated, encoding="utf-8")
 
 
 def build(root=ROOT):
@@ -124,6 +141,7 @@ def build(root=ROOT):
         xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
         for path in paths:ET.SubElement(ET.SubElement(xml,'url'),'loc').text=SITE+path
         ET.ElementTree(xml).write(stage/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+        add_tool_navigation(stage)
         (stage/'.nojekyll').touch()
         if destination.exists():shutil.rmtree(destination)
         stage.rename(destination)
