@@ -65,7 +65,36 @@ async function start() {
         `Only the regular weekday is available for this selection. The dated calendar review covers ${data.calendar.first} through ${data.calendar.last}.`,
       );
   }
+  let request = 0;
+  const button = el("locate");
+  const note = el("position-note");
+  function cancel() {
+    request++;
+    button.disabled = false;
+    note.textContent = "";
+    el("result").replaceChildren();
+  }
+  el("area-form").addEventListener("input", cancel);
+  button.addEventListener("click", () => {
+    cancel();
+    const id = request;
+    const unavailable = () => {
+      if (id !== request) return;
+      button.disabled = false;
+      note.textContent = "Location unavailable. Enter coordinates or use the municipal address calendar.";
+    };
+    if (!navigator.geolocation) return unavailable();
+    button.disabled = true;
+    note.textContent = "Waiting for your device location…";
+    navigator.geolocation.getCurrentPosition(({coords}) => {
+      if (id !== request) return;
+      choose(coords.latitude, coords.longitude, el("from").value || todayISO);
+      note.textContent = "Device location, estimated accuracy " + Math.ceil(coords.accuracy) +
+        " m. Check that this is your collection address.";
+    }, unavailable, {timeout: 12000, maximumAge: 0});
+  });
   function choose(lat, lon, date) {
+    cancel();
     el("lat").value = lat;
     el("lon").value = lon;
     el("from").value = date;
@@ -83,6 +112,8 @@ async function start() {
   );
   el("area-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    request++;
+    button.disabled = false;
     draw();
   });
   const today = new Date();
@@ -93,11 +124,9 @@ async function start() {
     day: "2-digit",
   }).formatToParts(today);
   const get = (type) => atlantic.find((p) => p.type === type).value;
-  choose(
-    points[0].lat,
-    points[0].lon,
-    `${get("year")}-${get("month")}-${get("day")}`,
-  );
+  const todayISO = `${get("year")}-${get("month")}-${get("day")}`;
+  el("from").value = todayISO;
+  el("result").textContent = "Choose a location or try an example to see the collection weekday.";
   el("area-controls").disabled = false;
 }
 start().catch(() => {
