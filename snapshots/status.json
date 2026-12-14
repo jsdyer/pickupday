@@ -1,84 +1,84 @@
 {
   "source": {
-    "edition": "2026-12-01T23:54:11+00:00",
-    "rows": 1111482,
-    "addresses": 372068,
-    "source_start": "2026-11-27",
-    "source_end": "2026-11-27"
+    "edition": "2026-12-08T23:54:10+00:00",
+    "rows": 1111910,
+    "addresses": 372216,
+    "source_start": "2026-12-04",
+    "source_end": "2026-12-04"
   },
-  "checked_at": "2026-12-08T00:33:48+00:00",
+  "checked_at": "2026-12-14T13:28:52+00:00",
   "carts": {
     "Blue": {
-      "addresses": 369523,
+      "addresses": 369665,
       "multiple": 0,
       "summer": {
-        "Friday": 92485,
-        "Wednesday": 93342,
-        "Tuesday": 90103,
-        "Thursday": 93526,
-        "Unspecified": 67
+        "Friday": 92490,
+        "Wednesday": 93375,
+        "Tuesday": 90116,
+        "Thursday": 93556,
+        "Unspecified": 128
       },
       "winter": {
-        "Friday": 92492,
-        "Wednesday": 93370,
-        "Tuesday": 90110,
-        "Thursday": 93551
+        "Friday": 92507,
+        "Wednesday": 93421,
+        "Tuesday": 90132,
+        "Thursday": 93605
       },
       "summer_intervals": {
-        "EVERY": 369523
+        "EVERY": 369665
       },
       "winter_intervals": {
-        "EVERY": 369523
+        "EVERY": 369665
       }
     },
     "Green": {
-      "addresses": 369649,
+      "addresses": 369787,
       "multiple": 0,
       "summer": {
-        "Friday": 92617,
-        "Tuesday": 90159,
-        "Thursday": 93419,
-        "Wednesday": 93387,
-        "Unspecified": 67
+        "Friday": 92622,
+        "Tuesday": 90171,
+        "Thursday": 93449,
+        "Wednesday": 93420,
+        "Unspecified": 125
       },
       "winter": {
-        "Friday": 92624,
-        "Tuesday": 90166,
-        "Thursday": 93444,
-        "Wednesday": 93415
+        "Friday": 92637,
+        "Tuesday": 90187,
+        "Thursday": 93497,
+        "Wednesday": 93466
       },
       "summer_intervals": {
-        "EVERY": 369649
+        "EVERY": 369787
       },
       "winter_intervals": {
-        "EVEN": 186950,
-        "ODD": 182699
+        "EVEN": 187032,
+        "ODD": 182755
       }
     },
     "Black": {
-      "addresses": 372016,
+      "addresses": 372164,
       "multiple": 0,
       "summer": {
-        "Thursday": 93040,
-        "Tuesday": 94145,
-        "Wednesday": 90769,
-        "Friday": 93992,
-        "Unspecified": 70
+        "Thursday": 93046,
+        "Tuesday": 94180,
+        "Wednesday": 90782,
+        "Friday": 94022,
+        "Unspecified": 134
       },
       "winter": {
-        "Thursday": 93047,
-        "Tuesday": 94175,
-        "Wednesday": 90777,
-        "Friday": 94017
+        "Thursday": 93062,
+        "Tuesday": 94230,
+        "Wednesday": 90800,
+        "Friday": 94072
       },
       "summer_intervals": {
-        "EVEN": 186866,
-        "ODD": 185080,
-        "Unspecified": 70
+        "EVEN": 186913,
+        "ODD": 185117,
+        "Unspecified": 134
       },
       "winter_intervals": {
-        "EVEN": 186915,
-        "ODD": 185101
+        "EVEN": 187004,
+        "ODD": 185160
       }
     }
   },
@@ -127,9 +127,9 @@
       "2027-04-17"
     ]
   ],
-  "address_count": 372068,
+  "address_count": 372216,
   "street_count": 7720,
-  "compressed_bytes": 386636,
-  "uncompressed_bytes": 1722229,
-  "file_sha256": "a9851a3f72f998786f4b009478b97d2f0d6bdc1fe3f74765aef13d760fea8bcd"
+  "compressed_bytes": 387243,
+  "uncompressed_bytes": 1723172,
+  "file_sha256": "0f0fd0b5ca5a1c887313232ec38e64da20c1dcabf022d1b74751d73cf0205206"
 }
